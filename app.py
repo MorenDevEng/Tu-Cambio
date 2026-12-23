@@ -102,8 +102,18 @@ def home():
     )
 
 
+@app.route("/api/polling-token")
+def polling_token():
+    """Public endpoint to obtain a short-lived JWT for polling /price/ves-prices.
+    No credentials exposed to client; token generated server-side from .env USER/PASS.
+    """
+    token = _create_access_token("polling")
+    return jsonify({"token": token, "token_type": "Bearer", "expires_in": JWT_EXPIRATION_HOURS * 3600})
+
+
 @app.route("/price/ves-prices")
 def price_usdt_usd_ves():
+    """Protected endpoint for real-time rates polling - requires valid JWT."""
     _, auth_error = _require_jwt()
     if auth_error:
         return auth_error

@@ -10,6 +10,11 @@ from dotenv import load_dotenv
 # Cargar el archivo .env
 load_dotenv()
 
+from core.cache_store import cache_read_write, DEFAULT_CACHE_KEY, get_cache, DEFAULT_TTL_SECONDS
+
+URL_BCV = os.getenv('URL_BCV')
+URL_BINANCE = os.getenv('URL_BINANCE')
+
 CURRENT_DIR = Path(__file__).resolve().parent
 
 CERT_PATH = os.path.join(CURRENT_DIR, 'bcv.org.ve.crt')
@@ -77,10 +82,19 @@ def crear_ssl():
         # En la web Vercel para poder consultar a BCV
         contexto = False # Forzamos modo sin verificación
     else:
-        # Entorno local
-        RUTA_CERT = os.path.join(os.path.dirname(__file__), 'bcv.org.ve.crt')
-        contexto = ssl.create_default_context(cafile=RUTA_CERT)
-    
+        # Entorno local: confiar en las CA del sistema y además cargar el
+        # certificado del proyecto como ancla de confianza adicional.
+        # Nota: si core/bcv.org.ve.crt es un certificado hoja (no CA), OpenSSL
+        # no lo carga como autoridad; en ese caso la verificación se apoya en
+        # las CA del sistema (Sectigo Public Server Authentication CA OV R36).
+        ca_bundle = os.getenv('BCV_CA_BUNDLE')
+        if ca_bundle:
+            contexto = ssl.create_default_context(cafile=ca_bundle)
+        else:
+            contexto = ssl.create_default_context()
+        if os.path.exists(CERT_PATH):
+            contexto.load_verify_locations(cafile=CERT_PATH)
+
     return contexto
 
 # Funciona para hacer la consulta a la web del BCV
@@ -125,44 +139,34 @@ async def obtener_valores_bcv():
     except (AttributeError, ValueError):
         return (0, "Error procesando datos del BCV"), (0, "Error procesando datos del BCV")
     
-# Usar en entorno local
+# Cache abstraction integration
 async def actualizacion_json():
-
-    price_usdt, respusta_bcv = await asyncio.gather(
-        obtener_valor_usdt(),
-        obtener_valores_bcv()
+    """Thin wrapper using cache abstraction for backwards compatibility."""
+    data = await cache_read_write(
+        key=DEFAULT_CACHE_KEY,
+        fetcher=_fetch_fresh_data,
+        ttl_seconds=DEFAULT_TTL_SECONDS
     )
+    return data
 
-    data = {
+
+async def _fetch_fresh_data():
+    """Fetch fresh USDT + BCV data for cache miss case."""
+    price_usdt = await obtener_valor_usdt()
+    respuesta_bcv = await obtener_valores_bcv()
+    return {
         "price_usdt": price_usdt,
-        "price_dolar_bcv": respusta_bcv[0],
-        "price_euro_bcv": respusta_bcv[1]
+        "price_dolar_bcv": respuesta_bcv[0],
+        "price_euro_bcv": respuesta_bcv[1]
     }
 
-    try:
-        # Crea el archivo por primera vez
-
-        with open(ubicacion_json, 'x', encoding='utf-8') as archivo:
-            json.dump(data, archivo, indent=4)    
-
-    except FileExistsError:
-        # Modifica el contenido del archivo si ya existe
-
-        with open(ubicacion_json, 'w', encoding='utf-8') as archivo:
-            json.dump(data, archivo, indent=4)
 
 # Obtiene el valor y lo retorna
 async def valor_obtenido():
-    """Obtiene el valor del JSON"""
-    
+    """Obtiene el valor del JSON / cache."""
     await actualizacion_json()
-
+    store = get_cache()
     try:
-
-        with open(ubicacion_json, 'r', encoding='utf-8') as archivo:
-            data = json.load(archivo)
-
-    except Exception as e:
-        pass
-    
-    return data
+        return store.get(DEFAULT_CACHE_KEY) or {}
+    except Exception:
+        return {}

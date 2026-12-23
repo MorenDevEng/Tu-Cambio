@@ -74,6 +74,9 @@
   --color-tertiary-container: #841301;
   --color-on-tertiary: #ffffff;
   --color-on-tertiary-container: #ff8f78;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-2xl: 1rem;
 }
 
 @layer components {
