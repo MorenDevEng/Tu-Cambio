@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Swap VES ⇄ USD</title>
-    <link rel="icon" type="icon" href="{{ url_for('static', filename='img/cambio.png') }}">
+    <link rel="icon" type="icon" href="{{ url_for('static', filename='img/icono.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/sweetalert2.min.css') }}">
     <script src="{{ url_for('static', filename='js/sweetalert2.min.js') }}"></script>
@@ -14,153 +14,158 @@
   data-bcv="{{ bcv_valor }}"
   data-usdt="{{ usdt_valor }}"
   data-euro="{{ euro_valor }}"
-  >
+>
   <!-- TopAppBar -->
   <header class="w-full pt-12 pb-4 bg-surface">
-      <div class="flex justify-between items-center px-6 max-w-[425px] mx-auto w-full">
-          <div class="flex items-center gap-2 transition-opacity hover:opacity-80 active:scale-95 duration-200 cursor-pointer">
-              <img src="{{ url_for('static', filename='svg/toll.svg') }}" alt="toll">
-              <span class="text-xl font-bold tracking-tighter text-on-surface">Tu Cambio</span>
-          </div>
-          <div class="transition-opacity hover:opacity-80 active:scale-95 duration-200 cursor-pointer" id="themeToggle">
-            <img src="{{ url_for('static', filename='svg/dark_mode.svg') }}" alt="dark_mode" id="dark_mode" class="hidden text-on-surface-variant">
-            <img src="{{ url_for('static', filename='svg/light_mode.svg') }}" alt="light_mode" id="light_mode" class="text-on-surface-variant">
-          </div>
+    <div class="flex justify-between items-center px-6 max-w-[425px] mx-auto w-full">
+      <div class="flex items-center gap-2 transition-opacity hover:opacity-80 active:scale-95 duration-200 cursor-pointer">
+        <img src="{{ url_for('static', filename='svg/toll.svg') }}" alt="toll">
+        <span class="text-xl font-bold tracking-tighter text-on-surface">Tu Cambio</span>
       </div>
+      <div class="transition-opacity hover:opacity-80 active:scale-95 duration-200 cursor-pointer" id="themeToggle">
+        <img src="{{ url_for('static', filename='svg/dark_mode.svg') }}" alt="dark_mode" id="dark_mode" class="hidden text-on-surface-variant">
+        <img src="{{ url_for('static', filename='svg/light_mode.svg') }}" alt="light_mode" id="light_mode" class="text-on-surface-variant">
+      </div>
+    </div>
   </header>
 
   <!-- Main Content Canvas -->
-  <main class="w-full max-w-[425px] flex-1 px-2 pt-5 pb-5 overflow-y-auto hide-scrollbar">
-      
-      <!-- Header -->
-      <section class="mb-2 text-center">
-          <h1 class="text-on-surface font-headline font-extrabold text-4xl tracking-tight mb-2">Convertir</h1>
-          <p class="text-on-surface-variant font-label text-sm uppercase tracking-[0.2em]">Tasa BCV: 1 USD = {{ bcv_valor }} VES</p>
-      </section>
+  <main class="w-full max-w-[425px] flex-1 px-6 pt-8 pb-10 overflow-y-auto hide-scrollbar">
 
-      <!-- Tarjeta de Tasas -->
-      <section class="mb-6">
-          <div class="bg-surface-container-low border border-white/5 rounded-xl py-2 px-4">
-              <div class="w-full flex justify-center gap-2 py-2">
-                  <div class="w-1/3 bg-surface-container-high rounded-xl py-2 px-4 text-center">
-                      <div class="text-xs text-on-surface-variant font-label uppercase">USD</div>
-                      <div class="text-lg font-bold text-on-surface font-headline"><span class="precio_bcv">{{ bcv_valor }}</span> Bs</div>
-                  </div>
-                  <div class="w-1/3 bg-surface-container-high rounded-xl py-2 px-4 text-center">
-                      <div class="text-xs text-on-surface-variant font-label uppercase">USDT</div>
-                      <div class="text-lg font-bold text-on-surface font-headline"><span class="precio_usdt">{{ usdt_valor }}</span> Bs</div>
-                  </div>
-                  <div class="w-1/3 bg-surface-container-high rounded-xl py-2 px-4 text-center">
-                      <div class="text-xs text-on-surface-variant font-label uppercase">EUR</div>
-                      <div class="text-lg font-bold text-on-surface font-headline"><span class="precio_euro">{{ euro_valor }}</span> Bs</div>
-                  </div>
-              </div>
-              <div class="mt-2 mb-2 text-center">
-                  <span class="text-xs text-green-400 py-2">
-                      Dif USDT - USD: <span class="diferencia">{{ "%.2f"|format(usdt_valor - bcv_valor) }}</span> Bs
-                  </span>
-              </div>
+    <!-- Hero Display Section -->
+    <section class="mb-8 text-center">
+      <h1 class="text-on-surface font-headline font-extrabold text-4xl tracking-tight mb-2">Convertir</h1>
+      <p class="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] mb-5">TASA BCV: 1 USD = {{ bcv_valor }} VES</p>
+
+      <!-- Compact 3-Column Rate Card Row -->
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <div class="bg-surface-container-low border border-white/5 rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">USD</span>
+          <span class="text-sm font-extrabold text-on-surface mt-0.5"><span class="precio_bcv">{{ bcv_valor }}</span> Bs</span>
+        </div>
+        <div class="bg-surface-container-low border border-white/5 rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">USDT</span>
+          <span class="text-sm font-extrabold text-on-surface mt-0.5"><span class="precio_usdt">{{ usdt_valor }}</span> Bs</span>
+        </div>
+        <div class="bg-surface-container-low border border-white/5 rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">EUR</span>
+          <span class="text-sm font-extrabold text-on-surface mt-0.5"><span class="precio_euro">{{ euro_valor }}</span> Bs</span>
+        </div>
+      </div>
+      <p class="text-emerald-400 font-label text-xs font-bold tracking-wide">Dif USDT - USD: <span class="diferencia">{{ "%.2f"|format(usdt_valor - bcv_valor) }}</span> Bs</p>
+    </section>
+
+    <!-- Swap Interface -->
+    <div class="relative flex flex-col">
+      <!-- Send Card -->
+      <div class="bg-surface-container-low border border-white/5 rounded-xl p-8 transition-all duration-300 focus-within:bg-surface-container-high shadow-xl" id="sendCard">
+        <div class="flex justify-between items-center mb-6">
+          <span class="text-on-surface-variant font-label font-bold text-[10px] uppercase tracking-widest">TÚ ENVÍAS</span>
+          <div class="flex items-center gap-2 bg-surface-container-highest/50 py-2 px-4 rounded-full shadow-sm hover:bg-surface-container-highest transition-colors">
+            <div class="w-5 h-5 rounded-full overflow-hidden">
+              <img id="icon-ves-sup" src="{{ url_for('static', filename='img/VE_C.png') }}" class="object-cover w-full h-full" alt="VES">
+              <img id="icon-usd-sup" src="{{ url_for('static', filename='img/usa.png') }}" class="hidden object-cover w-full h-full" alt="USD">
+              <img id="icon-eur-sup" src="{{ url_for('static', filename='img/euro.png') }}" class="hidden object-cover w-full h-full" alt="EUR">
+              <img id="icon-bin-sup" src="{{ url_for('static', filename='img/binance.png') }}" class="hidden object-cover w-full h-full" alt="USDT">
+            </div>
+            <select id="fromCurrency" name="fromCurrency" class="bg-transparent border-none outline-none cursor-pointer appearance-none font-bold text-sm text-on-surface py-0 pr-1 rounded-full">
+              <option value="VES" selected>VES</option>
+              <option class="hidden" value="USD">USD</option>
+              <option class="hidden" value="USDT">USDT</option>
+              <option class="hidden" value="EUR">EUR</option>
+            </select>
           </div>
-      </section>
-
-      <!-- Swap Interface -->
-      <div class="relative space-y-2">
-          <!-- Send Card -->
-          <div class="bg-surface-container-low border border-white/5 rounded-xl p-8 transition-all duration-300 focus-within:bg-surface-container-high shadow-xl">
-              <div class="flex justify-between items-center mb-6">
-                  <span class="text-on-surface-variant font-label font-bold text-[10px] uppercase tracking-widest">TÚ ENVÍAS</span>
-                  <div class="flex items-center gap-2 bg-surface-container-high py-2 px-4 rounded-full shadow-sm hover:bg-surface-container-highest transition-colors">
-                      <div class="w-5 h-5 rounded-full overflow-hidden">
-                          <img id="icon-ves-sup" src="{{ url_for('static', filename='img/VE_C.png') }}" class="object-cover w-full h-full" alt="VES">
-                          <img id="icon-usd-sup" src="{{ url_for('static', filename='img/usa.png') }}" class="hidden object-cover w-full h-full" alt="USD">
-                          <img id="icon-eur-sup" src="{{ url_for('static', filename='img/euro.png') }}" class="hidden object-cover w-full h-full" alt="EUR">
-                          <img id="icon-bin-sup" src="{{ url_for('static', filename='img/binance.png') }}" class="hidden object-cover w-full h-full" alt="USDT">
-                      </div>
-                      <select id="fromCurrency" name="fromCurrency" class="bg-transparent border-none outline-none cursor-pointer appearance-none font-bold text-sm text-on-surface py-0 pr-1">
-                          <option value="VES" selected>VES</option>
-                          <option class="hidden" value="USD">USD</option>
-                          <option class="hidden" value="USDT">USDT</option>
-                          <option class="hidden" value="EUR">EUR</option>
-                      </select>
-                  </div>
-              </div>
-              <div class="flex items-baseline justify-between gap-4">
-                  <input type="number" id="fromAmount" name="fromAmount" step="0.01" min="0" class="bg-transparent border-none p-0 focus:ring-0 outline-none text-on-surface font-headline font-extrabold text-[2rem] w-full placeholder-on-surface/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" placeholder="0.00" required>
-                  <span class="text-on-surface-variant font-headline font-bold text-xl" id="fromCurrencySymbol"></span>
-              </div>
-          </div>
-
-          <!-- Central Swap Button -->
-          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/4 z-10">
-              <button type="button" id="swapButton" aria-label="Invertir conversión" class="w-14 h-14 rounded-full bg-gradient-to-br from-primary cursor-pointer to-primary-container text-white flex items-center justify-center shadow-[0px_24px_48px_rgba(0,0,0,0.5)] active:scale-90 transition-all duration-300 ring-4 ring-surface">
-                    <img src="{{ url_for('static', filename='svg/swap_vert.svg') }}" class="text-2xl" alt="Swap">
-              </button>
-          </div>
-
-          <!-- Receive Card -->
-          <div class="bg-surface-container-highest rounded-xl p-8 shadow-2xl border border-white/5">
-              <div class="flex justify-between items-center mb-6">
-                  <span class="text-on-surface-variant font-label font-bold text-[10px] uppercase tracking-widest">TÚ RECIBES</span>
-                  <div class="flex items-center gap-2 bg-surface-container-high py-2 px-4 rounded-full shadow-sm hover:bg-surface-container-lowest transition-colors cursor-pointer">
-                      <div class="w-5 h-5 rounded-full overflow-hidden">
-                          <img id="icon-usd-inf" src="{{ url_for('static', filename='img/usa.png') }}" class="object-cover w-full h-full" alt="USD">
-                          <img id="icon-bin-inf" src="{{ url_for('static', filename='img/binance.png') }}" class="hidden object-cover w-full h-full" alt="USDT">
-                          <img id="icon-eur-inf" src="{{ url_for('static', filename='img/euro.png') }}" class="hidden object-cover w-full h-full" alt="EUR">
-                          <img id="icon-ves-inf" src="{{ url_for('static', filename='img/VE_C.png') }}" class="hidden object-cover w-full h-full" alt="VES">
-                      </div>
-                      <select id="toCurrency" name="toCurrency" class="bg-transparent border-none outline-none cursor-pointer appearance-none font-bold text-sm text-on-surface py-0 pr-1">
-                          <option value="USD" selected>USD</option>
-                          <option value="USDT">USDT</option>
-                          <option value="EUR">EUR</option>
-                          <option class="hidden" value="VES">VES</option>
-                      </select>
-                  </div>
-              </div>
-              <div class="flex items-baseline justify-between gap-4">
-                  <input type="text" id="toAmount" name="toAmount" step="0.01" min="0" class="bg-transparent border-none p-0 focus:ring-0 outline-none text-on-surface font-headline font-extrabold text-[2rem] w-full placeholder-on-surface/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" placeholder="0.00" readonly inputmode="decimal">
-                  <span class="text-on-surface-variant font-headline font-bold text-xl" id="toCurrencySymbol"></span>
-              </div>
-
-              <!-- Fuente -->
-              <div class="flex flex-col gap-2 mt-4 text-xs text-on-surface-variant">
-                  <div class="flex items-center gap-2">
-                      <img src="{{ url_for('static', filename='img/binance.png') }}" alt="binance" class="w-5 h-5 object-contain">
-                      <span class="font-label">Binance P2P</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                      <img src="{{ url_for('static', filename='img/usa.png') }}" alt="bcv-usd" class="w-5 h-5 object-contain rounded-full">
-                      <span class="font-label">BCV (USD)</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                      <img src="{{ url_for('static', filename='img/euro.png') }}" alt="bcv-eur" class="w-5 h-5 object-contain rounded-full">
-                      <span class="font-label">BCV (EUR)</span>
-                  </div>
-              </div>
-          </div>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <input type="text" id="fromAmount" name="fromAmount" inputmode="decimal" autocomplete="off" class="bg-transparent border-none p-0 focus:ring-0 outline-none text-on-surface font-headline font-extrabold text-[2.75rem] w-full placeholder-on-surface/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" placeholder="0,00" required>
+          <span class="text-on-surface-variant font-headline font-bold text-xl" id="fromCurrencySymbol"></span>
+        </div>
       </div>
 
-      <!-- Details Section -->
-      <section class="mt-6 space-y-6">
-          <div class="flex justify-between items-center px-4">
-              <h2 class="text-on-surface font-headline font-bold text-lg">Detalles del cambio</h2>
-              <img src="{{ url_for('static', filename='svg/info.svg') }}" alt="Info">
-          </div>
-          <div class="bg-surface-container-low border border-white/5 rounded-lg p-6 space-y-4 shadow-inner">
-              <div class="flex justify-between text-sm">
-                  <span class="text-on-surface-variant font-medium">Tasa de cambio</span>
-                  <span class="text-on-surface font-bold" id="tasa-cambio">1 USD ≈ {{ bcv_valor }} VES</span>
-              </div>
-              <div class="flex justify-between text-sm">
-                  <span class="text-on-surface-variant font-medium">Total</span>
-                  <span class="text-on-surface font-bold" id="totalReceive">0.00</span>
-              </div>
-          </div>
+      <!-- Central Swap Button -->
+      <div class="relative flex justify-center -my-5 z-10">
+        <button type="button" id="swapButton" aria-label="Invertir conversión" class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container text-white flex items-center justify-center shadow-[0px_24px_48px_rgba(0,0,0,0.5)] active:scale-90 transition-all duration-300 ring-4 ring-surface cursor-pointer">
+          <img src="{{ url_for('static', filename='svg/swap_vert.svg') }}" class="text-2xl" alt="Swap">
+        </button>
+      </div>
 
-          <!-- Primary Action Button -->
-          <button type="button" aria-label="Limpiar" id="Boton-Limpiador" class="w-full py-6 cursor-pointer rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-headline font-bold text-lg shadow-[0_10px_30px_-10px_rgba(59,130,246,0.5)] active:scale-95 transition-all duration-300">
-              Limpiar
-          </button>
-      </section>
+      <!-- Receive Card -->
+      <div class="bg-surface-container-highest rounded-xl p-8 shadow-2xl border border-white/5" id="receiveCard">
+        <div class="flex justify-between items-center mb-6">
+          <span class="text-on-surface-variant font-label font-bold text-[10px] uppercase tracking-widest">TÚ RECIBES</span>
+          <div class="flex items-center gap-2 bg-surface-container-low py-2 px-4 rounded-full shadow-sm hover:bg-surface-container-low/80 transition-colors">
+            <div class="w-5 h-5 rounded-full overflow-hidden">
+              <img id="icon-usd-inf" src="{{ url_for('static', filename='img/usa.png') }}" class="object-cover w-full h-full" alt="USD">
+              <img id="icon-bin-inf" src="{{ url_for('static', filename='img/binance.png') }}" class="hidden object-cover w-full h-full" alt="USDT">
+              <img id="icon-eur-inf" src="{{ url_for('static', filename='img/euro.png') }}" class="hidden object-cover w-full h-full" alt="EUR">
+              <img id="icon-ves-inf" src="{{ url_for('static', filename='img/VE_C.png') }}" class="hidden object-cover w-full h-full" alt="VES">
+            </div>
+            <select id="toCurrency" name="toCurrency" class="bg-transparent border-none outline-none cursor-pointer appearance-none font-bold text-sm text-on-surface py-0 pr-1 rounded-full">
+              <option value="USD" selected>USD</option>
+              <option value="USDT">USDT</option>
+              <option value="EUR">EUR</option>
+              <option class="hidden" value="VES">VES</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <input type="text" id="toAmount" name="toAmount" step="0.01" min="0" class="bg-transparent border-none p-0 focus:ring-0 outline-none text-on-surface font-headline font-extrabold text-[2.75rem] w-full placeholder-on-surface/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" placeholder="0.00" readonly inputmode="decimal">
+          <span class="text-on-surface-variant font-headline font-bold text-xl" id="toCurrencySymbol"></span>
+        </div>
+
+        <!-- Reference Rate Rows (Dynamic) -->
+        <div class="mt-6 pt-5 border-t border-white/10 space-y-3" id="referenceRates">
+          <div class="flex items-center justify-between text-xs" id="refBinance">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                <img alt="US Flag" class="w-5 h-5 rounded-full object-cover" src="{{ url_for('static', filename='img/binance.png') }}">
+              </span>
+              <span class="text-on-surface-variant font-semibold">Binance P2P</span>
+            </div>
+            <span class="text-on-surface font-bold"><span class="precio_usdt ref-value" data-rate="usdt">{{ usdt_valor }}</span> <span class="ref-currency">Bs</span></span>
+          </div>
+          <div class="flex items-center justify-between text-xs" id="refBcv">
+            <div class="flex items-center gap-2.5">
+              <img alt="US Flag" class="w-5 h-5 rounded-full object-cover" src="{{ url_for('static', filename='img/usa.png') }}">
+              <span class="text-on-surface-variant font-semibold">BCV (USD)</span>
+            </div>
+            <span class="text-on-surface font-bold"><span class="precio_bcv ref-value" data-rate="usd">{{ bcv_valor }}</span> <span class="ref-currency">Bs</span></span>
+          </div>
+          <div class="flex items-center justify-between text-xs" id="refEur">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                <img alt="US Flag" class="w-5 h-5 rounded-full object-cover" src="{{ url_for('static', filename='img/euro.png') }}">
+              </span>
+              <span class="text-on-surface-variant font-semibold">BCV (EUR)</span>
+            </div>
+            <span class="text-on-surface font-bold"><span class="precio_euro ref-value" data-rate="eur">{{ euro_valor }}</span> <span class="ref-currency">Bs</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <section class="mt-10 space-y-6">
+      <div class="flex justify-between items-center px-4">
+        <h2 class="text-on-surface font-headline font-bold text-lg">Detalles de la transacción</h2>
+        <img src="{{ url_for('static', filename='svg/info.svg') }}" alt="Info">
+      </div>
+      <div class="bg-surface-container-low border border-white/5 rounded-xl p-6 space-y-4 shadow-inner">
+        <div class="flex justify-between text-sm">
+          <span class="text-on-surface-variant font-medium">Tasa de cambio</span>
+          <span class="text-on-surface font-bold" id="tasa-cambio">{{ bcv_valor }}</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-on-surface-variant font-medium">Total</span>
+          <span class="text-on-surface font-bold" id="totalReceive">0.00</span>
+        </div>
+      </div>
+
+      <!-- Primary Action Button -->
+      <button type="button" aria-label="Limpiar" id="Boton-Limpiador" class="w-full py-6 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white font-headline font-bold text-lg shadow-[0_10px_30px_-10px_rgba(59,130,246,0.5)] active:scale-95 transition-all duration-300 cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        Limpiar
+      </button>
+    </section>
   </main>
 
   <!-- Mensaje de error -->
