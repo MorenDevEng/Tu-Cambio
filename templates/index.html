@@ -3,8 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swap VES ⇄ USD</title>
-    <link rel="icon" type="icon" href="{{ url_for('static', filename='img/icono.png') }}">
+    <title>Tu-Cambio — Conversor VES, USD (BCV), USDT y EUR</title>
+    <meta name="description" content="Convierte al instante entre Bolívares (VES), Dólar BCV, USDT (Binance P2P) y EUR con actualización dinámica y caché serverless.">
+    <link rel="canonical" href="{{ url_for('home', _external=True) }}">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='img/icono.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='img/icono.png') }}">
+    <link rel="apple-touch-icon" sizes="256x256" href="{{ url_for('static', filename='img/icono.png') }}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tu-Cambio">
+    <meta property="og:locale" content="es_VE">
+    <meta property="og:title" content="Tu-Cambio — Conversor VES, USD (BCV), USDT y EUR">
+    <meta property="og:description" content="Convierte al instante entre Bolívares (VES), Dólar BCV, USDT (Binance P2P) y EUR con actualización dinámica y caché serverless.">
+    <meta property="og:url" content="{{ url_for('home', _external=True) }}">
+    <meta property="og:image" content="{{ url_for('static', filename='img/og-tu-cambio.png', _external=True) }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tu-Cambio — Conversor de VES, USD (BCV), USDT y EUR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tu-Cambio — Conversor VES, USD (BCV), USDT y EUR">
+    <meta name="twitter:description" content="Convierte al instante entre Bolívares (VES), Dólar BCV, USDT (Binance P2P) y EUR con actualización dinámica y caché serverless.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='img/og-tu-cambio.png', _external=True) }}">
+    <meta name="twitter:image:alt" content="Tu-Cambio — Conversor de VES, USD (BCV), USDT y EUR">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/sweetalert2.min.css') }}">
     <script src="{{ url_for('static', filename='js/sweetalert2.min.js') }}"></script>

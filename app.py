@@ -3,7 +3,8 @@ from datetime import datetime, timedelta, timezone
 
 import jwt
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request, flash
+from flask import Flask, jsonify, render_template, request, flash, redirect, Response, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 from core.get_price import valor_obtenido
 import asyncio
 
@@ -11,6 +12,8 @@ import asyncio
 load_dotenv()
 
 app = Flask(__name__)
+# Trust Vercel's TLS-terminating proxy so url_for(_external=True) emits https://
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
 app.secret_key = os.getenv("SECRET_KEY")
 
@@ -79,6 +82,20 @@ def login():
             "expires_in": JWT_EXPIRATION_HOURS * 3600,
         }
     )
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    """Public robots policy: allow full indexing including static assets."""
+    return Response(
+        "User-agent: *\nAllow: /\nAllow: /static/\n",
+        mimetype="text/plain",
+    )
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return redirect(url_for("static", filename="img/cambio.png"), code=302)
 
 
 @app.route("/")
